@@ -1,0 +1,41 @@
+model -> serializer -> views -> urls
+
+
+GET/api/tasks :- list all tasks
+POST/api/tasks :- create new task
+GET/api/tasks/<id>/ :- get single task
+PUT/api/tasks/<id> :- update task
+DELETE/api/tasks/<id> :- delete task
+
+
+/api/priority/ -> returns priorities with their tasks
+/api/tasks/ ->   returns tasks
+/api/reminders/ ->   returns reminders
+
+
+1. Create models and Link Task with Priority :- Task, Priority, reminders
+2. Create serializers :- TaskSerializer, PrioritySerializer, ReminderSerializer
+3. Create views i.e. APIViews and ViewSets:- TaskListCreateAPIView, TaskRetrieveUpdateDelete, PriorityViewSet, RemindersViewSet
+4. Add URLs:- Manual URLs for Task and Router URLs for ViewSets
+5. Add App into Project's URL file
+6. Add tasks through shell:- Data creation
+7. Link Priority to Tasks:- Foreign key linking
+8. Set Reminder to Tasks
+
+Python Shell:-
+1. Create Priority objects with name and level
+    Priority.objects.create(name="High", level=1)
+    Priority.objects.create(name="Medium", level=2)
+    Priority.objects.create(name="Low", level=3)
+
+2. Link Task to Priority:
+    t = Task.objects.first()
+    p = Priority.objects.first()
+    t.priority = p      # correct field name
+    t.save()
+    p.tasks.all()
+
+To delete any Priority
+    from todo_app.models import Priority
+    Priority.objects.filter(name=""Complete Django API module").delete()
+    

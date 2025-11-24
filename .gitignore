@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual env
+venv/
+env/
+.venv/
+
+# Django
+*.log
+*.pot
+*.pyc
+db.sqlite3
+media/
+
+# VS Code
+.vscode/
+
+# Byte-compiled
+*$py.class
+
+# Environment variables
+.env
+*.env
+
+# Migrations (Optional: keep only when needed)
+*/migrations/__pycache__/
+*/migrations/*.pyc
+
+# OS Files
+.DS_Store
+Thumbs.db
